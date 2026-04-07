@@ -8,7 +8,7 @@ export default function Hero() {
       {/* Cinematic Background */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=2000"
+          src="/images/pool2 after.avif"
           alt="Sparkling clean residential pool with crystal clear water"
           className="w-full h-full object-cover scale-105 animate-slow-zoom"
           referrerPolicy="no-referrer"
@@ -32,7 +32,7 @@ export default function Hero() {
             Local mobile pool service — flexible servicing that complies with Australian standards.
           </p>
           <p className="text-sm md:text-base text-white/90 mb-10 max-w-xl mx-auto bg-navy-900/50 backdrop-blur-sm px-4 py-2 rounded-full inline-block">
-            Regular pool care from $82 · Green pool recovery · Servicing Greater Sydney
+            Regular pool care from $99 · Green pool recovery · Servicing Greater Sydney
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <motion.a

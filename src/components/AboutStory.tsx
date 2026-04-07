@@ -15,7 +15,7 @@ export default function AboutStory() {
           >
             <div className="aspect-[4/5] rounded-3xl overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=800"
+                src="/images/pool5 after.avif"
                 alt="Pool technician servicing a clean residential swimming pool"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
@@ -60,7 +60,7 @@ export default function AboutStory() {
 
             <div className="mt-10 grid grid-cols-3 gap-8">
               {[
-                { value: '$82', label: 'Regular Care From' },
+                { value: '$99', label: 'Regular Care From' },
                 { value: '48hr', label: 'Green Pool Recovery' },
                 { value: '100%', label: 'Owner Operated' },
               ].map((stat, i) => (

@@ -1,55 +1,59 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Droplets, AlertTriangle, Home, Settings, CheckCircle2 } from 'lucide-react';
+import { Droplets, AlertTriangle, CalendarDays, GraduationCap, CheckCircle2, Info } from 'lucide-react';
 
 const services = [
   {
-    title: 'Regular Pool Care',
-    description: 'Flexible servicing that complies with Australian standards. Your pool will be healthy and sparkling all year round. It\'s that simple. It\'s Epic!',
-    icon: Droplets,
-    includes: [
-      'Chemical check & balance to Aus standards',
-      'Backwash / rinse filter',
-      'Scoop surface & empty baskets',
-      'Vacuum, brush tile line & steps',
-    ],
-    from: '$82/visit',
-  },
-  {
-    title: 'Green Pool Recovery',
-    description: 'Pool gone green? No worries. We\'ll have it crystal clear again, typically within 48-72 hours depending on severity.',
+    title: 'Service Call',
+    subtitle: 'Pool dirty, Green, Need help',
+    description: 'This is not a regular service. Perfect for one-off deep cleans or recovering green pools. Extra time over 50 mins charged at $80/hr.',
     icon: AlertTriangle,
     includes: [
-      'Full water chemistry assessment',
-      'Shock treatment & algaecide dose',
-      'Filter deep clean & backwash',
-      'Follow-up visit if required',
+      'Chemicals check & balance to Aus standards',
+      'Backwash/Rinse the filter',
+      'Scoop surface & empty basket',
+      'Vac the bottom, brush tile line & steps',
     ],
-    from: '$155 + chems',
+    from: 'Quote Based',
   },
   {
-    title: 'New Owner & Inspection Prep',
-    description: 'Just bought a house with a pool? Or need it sparkling for an open inspection? We\'ve got you covered with a thorough one-off service.',
-    icon: Home,
+    title: 'Regular 2',
+    subtitle: 'Service every FORTNIGHT',
+    description: 'Our most popular fortnightly maintenance to keep your pool sparkling year-round.',
+    icon: Droplets,
     includes: [
-      'Full equipment inspection & walkthrough',
-      'Chemical balance to Australian standards',
-      'Complete clean — vac, brush, skim',
-      'Step-by-step owner education (new owners)',
+      'Chemicals check & balance to Aus standards',
+      'Backwash/Rinse the filter every 2nd visit',
+      'Empty baskets & scoop surface',
+      'Vacuum if needed, brush tile line & steps',
     ],
-    from: '$155 + chems',
+    from: 'From $82',
   },
   {
-    title: 'Equipment Installation',
-    description: 'Professional supply and installation of pumps, salt chlorinators, and automatic pool cleaners from trusted brands.',
-    icon: Settings,
+    title: 'Regular 4',
+    subtitle: 'Service every 4 WEEKS',
+    description: 'A monthly touch-up for lower usage pools looking for basic equipment checks and chemical balancing.',
+    icon: CalendarDays,
     includes: [
-      'Automatic pool cleaner install',
-      'Pump replacement & upgrades',
-      'Salt chlorinator installation',
-      'Equipment troubleshooting',
+      'Chemicals check & balance to Aus standards',
+      'Backwash/Rinse the filter',
+      'Empty baskets & scoop surface',
+      'Vacuum if needed, brush tile line & steps',
     ],
-    from: 'Quote based',
+    from: 'From $82',
+  },
+  {
+    title: 'Pool School / Consult',
+    subtitle: 'Guide you step by step',
+    description: 'Not a problem, we can guide you step by step how to operate the equipment and maintain your pool.',
+    icon: GraduationCap,
+    includes: [
+      'Quick check chemistry & balance if required',
+      'Step-by-step guidance for customers',
+      'Inspect all pool equipment',
+      'Spending time up to 1hr',
+    ],
+    from: 'Quote Based',
   },
 ];
 
@@ -64,13 +68,12 @@ export default function Services() {
           <h2 className="text-4xl md:text-6xl font-bold text-white mb-6">
             Our <span className="text-aqua-500">Services</span>
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto text-lg">
-            Comprehensive pool care tailored to your needs. All services comply with Australian standards.
-            Prices include GST.
+          <p className="text-slate-400 max-w-2xl mx-auto text-lg leading-relaxed">
+            Professional pool care, balancing, and equipment checks up to Australian Standards. Pump and salt chlorinator supply and install available.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           {services.map((service, idx) => (
             <motion.div
               key={idx}
@@ -78,36 +81,68 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
-              className="glass-card p-10 rounded-3xl hover:border-aqua-500/50 transition-all group"
+              className="glass-card p-10 rounded-3xl hover:border-aqua-500/50 transition-all group flex flex-col h-full"
             >
               <div className="flex items-start gap-6 mb-6">
                 <div className="w-16 h-16 bg-aqua-500/10 rounded-2xl flex items-center justify-center shrink-0 group-hover:bg-aqua-500 transition-colors">
                   <service.icon size={32} className="text-aqua-500 group-hover:text-navy-900 transition-colors" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-white mb-2">{service.title}</h3>
-                  <p className="text-slate-400 leading-relaxed">
+                  <h3 className="text-2xl font-bold text-white mb-1">{service.title}</h3>
+                  <p className="text-aqua-500 text-sm font-bold uppercase tracking-widest mb-3">{service.subtitle}</p>
+                  <p className="text-slate-400 leading-relaxed text-sm">
                     {service.description}
                   </p>
                 </div>
               </div>
 
-              <ul className="space-y-3 mb-6">
+              <ul className="space-y-3 mb-8 flex-1">
                 {service.includes.map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-slate-300 text-sm">
-                    <CheckCircle2 size={16} className="text-aqua-500 shrink-0" />
-                    {item}
+                  <li key={i} className="flex items-start gap-3 text-slate-300 text-sm">
+                    <CheckCircle2 size={18} className="text-aqua-500 shrink-0 mt-0.5" />
+                    <span className="leading-tight">{item}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="pt-4 border-t border-white/5">
-                <span className="text-slate-500 text-xs uppercase tracking-widest">Starting from </span>
-                <span className="text-aqua-500 font-bold text-lg">{service.from}</span>
+              <div className="pt-6 border-t border-white/5 mt-auto">
+                <span className="text-slate-500 text-xs uppercase tracking-widest">Base Rate </span>
+                <span className="text-white font-bold text-lg">{service.from}</span>
               </div>
             </motion.div>
           ))}
         </div>
+
+        {/* Pricing Policies Box */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="bg-navy-900 border border-white/10 rounded-2xl p-8 max-w-4xl mx-auto"
+        >
+          <div className="flex items-center gap-4 mb-6">
+            <Info className="text-aqua-500" size={28} />
+            <h4 className="text-xl font-bold text-white">Pricing & Chemical Policies</h4>
+          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-400">
+            <li className="flex items-start gap-2">
+              <span className="text-aqua-500 mt-1">•</span>
+              Regular2 and Regular4 are ongoing services, not one-offs. Cost varies based on weather and pool usage.
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-aqua-500 mt-1">•</span>
+              We add ALGAECIDE every 3 months for protection. Free-standing prices include GST.
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-aqua-500 mt-1">•</span>
+              Pools with Quartzon surface get Cal Stop every 6 months.
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-aqua-500 mt-1">•</span>
+              Please give at least a week's notice for cancellations. Extra 15 mins is charged at $20.
+            </li>
+          </ul>
+        </motion.div>
       </div>
     </section>
   );

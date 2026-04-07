@@ -4,7 +4,7 @@ import { Star, Shield, Award, Users } from 'lucide-react';
 
 export default function TrustSignals() {
   const signals = [
-    { label: 'Regular Care From', value: '$82', icon: Award },
+    { label: 'Regular Care From', value: '$99', icon: Award },
     { label: 'Happy Pool Owners', value: '200+', icon: Users },
     { label: 'Fully Insured & ABN Registered', value: '100%', icon: Shield },
   ];

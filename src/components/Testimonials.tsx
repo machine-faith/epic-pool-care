@@ -4,11 +4,11 @@ import { ChevronLeft, ChevronRight, Star, BadgeCheck } from 'lucide-react';
 
 const testimonials = [
   {
-    name: 'Jessica Nguyen',
-    location: 'Castle Hill, NSW',
+    name: 'Fadil H.',
+    location: 'Sydney, NSW',
     rating: 5,
-    text: 'Tim has been looking after our pool for over a year now. It\'s always sparkling when he\'s done, and he leaves a detailed report every time. Couldn\'t be happier with the service — reliable, friendly, and knows his stuff.',
-    service: 'Regular Fortnightly Service',
+    text: 'I highly recommend Tim for all your pool needs. Tim is professional and very reliable.',
+    service: 'Professional Pool Service',
   },
   {
     name: 'Andrew Barker',

@@ -2,6 +2,7 @@ import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TrustSignals from './components/TrustSignals';
+import FeatureSlider from './components/FeatureSlider';
 import WhyChooseUs from './components/WhyChooseUs';
 import Services from './components/Services';
 import Portfolio from './components/Portfolio';
@@ -24,6 +25,7 @@ export default function App() {
         <WhyChooseUs />
         <Services />
         <Portfolio />
+        <FeatureSlider />
         <AboutStory />
         <Testimonials />
         <CTABanner />

@@ -1,14 +1,14 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { motion } from 'motion/react';
-import { Phone, Mail, MapPin, Instagram, Facebook, Twitter } from 'lucide-react';
+import { Phone, Mail, MapPin, Instagram, Facebook } from 'lucide-react';
 
 export default function Contact() {
   const { register, handleSubmit, reset } = useForm();
 
   const onSubmit = (data: any) => {
     console.log(data);
-    alert('Thank you! We will get back to you shortly.');
+    alert('Thank you! Tim will get back to you shortly.');
     reset();
   };
 
@@ -19,49 +19,55 @@ export default function Contact() {
           {/* Info */}
           <div>
             <h2 className="text-4xl md:text-6xl font-bold text-white mb-8">
-              Let's Start Your <span className="text-aqua-500">Dream</span>
+              Let's Make It <span className="text-aqua-500">Epic</span>
             </h2>
             <p className="text-slate-400 text-lg mb-12 max-w-md">
-              Ready for a crystal clear pool? Contact our specialists for a free on-site assessment and quote.
+              Ready for a sparkling pool all year round? Contact Tim for a free assessment and quote — no obligation.
             </p>
 
             <div className="space-y-8 mb-12">
-              <a href="tel:1800AZURE" className="flex items-center gap-6 group">
+              <a href="tel:0406602222" className="flex items-center gap-6 group">
                 <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-aqua-500 transition-colors">
                   <Phone className="text-aqua-500 group-hover:text-navy-900 transition-colors" />
                 </div>
                 <div>
-                  <div className="text-slate-400 text-sm uppercase tracking-widest font-bold">Call Us</div>
-                  <div className="text-white text-2xl font-bold">1800 AZURE</div>
+                  <div className="text-slate-400 text-sm uppercase tracking-widest font-bold">Call Tim</div>
+                  <div className="text-white text-2xl font-bold">0406 602 222</div>
                 </div>
               </a>
 
-              <div className="flex items-center gap-6">
-                <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center">
-                  <Mail className="text-aqua-500" />
+              <a href="mailto:tim@epicpoolcare.com" className="flex items-center gap-6 group">
+                <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-aqua-500 transition-colors">
+                  <Mail className="text-aqua-500 group-hover:text-navy-900 transition-colors" />
                 </div>
                 <div>
                   <div className="text-slate-400 text-sm uppercase tracking-widest font-bold">Email</div>
-                  <div className="text-white text-2xl font-bold">hello@azurepools.com.au</div>
+                  <div className="text-white text-2xl font-bold">tim@epicpoolcare.com</div>
                 </div>
-              </div>
+              </a>
 
               <div className="flex items-center gap-6">
                 <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center">
                   <MapPin className="text-aqua-500" />
                 </div>
                 <div>
-                  <div className="text-slate-400 text-sm uppercase tracking-widest font-bold">Head Office</div>
-                  <div className="text-white text-2xl font-bold">Sydney, NSW 2000</div>
+                  <div className="text-slate-400 text-sm uppercase tracking-widest font-bold">Service Area</div>
+                  <div className="text-white text-2xl font-bold">Greater Sydney, NSW</div>
                 </div>
               </div>
             </div>
 
             <div className="flex gap-4">
-              {[Instagram, Facebook, Twitter].map((Icon, i) => (
+              {[
+                { Icon: Facebook, label: 'Follow us on Facebook', href: 'http://www.facebook.com/epicpoolcare' },
+                { Icon: Instagram, label: 'Follow us on Instagram', href: 'https://instagram.com/epicpoolcare' },
+              ].map(({ Icon, label, href }, i) => (
                 <a
                   key={i}
-                  href="#"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
                   className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:bg-aqua-500 hover:text-navy-900 transition-all"
                 >
                   <Icon size={20} />
@@ -80,17 +86,23 @@ export default function Contact() {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Name</label>
+                  <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-widest text-slate-400">Name</label>
                   <input
+                    id="contact-name"
                     {...register('name', { required: true })}
+                    type="text"
+                    autoComplete="name"
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-aqua-500 outline-none transition-all"
                     placeholder="John Doe"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Phone</label>
+                  <label htmlFor="contact-phone" className="text-xs font-bold uppercase tracking-widest text-slate-400">Phone</label>
                   <input
+                    id="contact-phone"
                     {...register('phone', { required: true })}
+                    type="tel"
+                    autoComplete="tel"
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-aqua-500 outline-none transition-all"
                     placeholder="0400 000 000"
                   />
@@ -98,30 +110,38 @@ export default function Contact() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Email</label>
+                <label htmlFor="contact-email" className="text-xs font-bold uppercase tracking-widest text-slate-400">Email</label>
                 <input
-                  {...register('email', { required: true })}
+                  id="contact-email"
+                  {...register('email', { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ })}
+                  type="email"
+                  autoComplete="email"
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-aqua-500 outline-none transition-all"
                   placeholder="john@example.com"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Service Required</label>
+                <label htmlFor="contact-service" className="text-xs font-bold uppercase tracking-widest text-slate-400">Service Required</label>
                 <select
+                  id="contact-service"
                   {...register('service')}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-aqua-500 outline-none transition-all appearance-none"
                 >
-                  <option value="cleaning">Regular Cleaning</option>
-                  <option value="heating">Heating Installation</option>
-                  <option value="renovation">Renovation</option>
-                  <option value="equipment">Equipment Service</option>
+                  <option value="regular-fortnightly">Regular Fortnightly ($99)</option>
+                  <option value="regular-monthly">Regular Monthly ($99)</option>
+                  <option value="service-call">One-Off Service Call ($155)</option>
+                  <option value="green-pool">Green Pool Recovery</option>
+                  <option value="new-owner">New Pool Owner Handover ($155)</option>
+                  <option value="inspection">House Inspection Prep ($155)</option>
+                  <option value="equipment">Equipment Installation</option>
                 </select>
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Message</label>
+                <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-widest text-slate-400">Message</label>
                 <textarea
+                  id="contact-message"
                   {...register('message')}
                   rows={4}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-aqua-500 outline-none transition-all resize-none"
@@ -141,11 +161,14 @@ export default function Contact() {
 
         {/* Footer Bottom */}
         <div className="mt-32 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="text-2xl font-display font-bold tracking-tighter text-white">
-            AZURE<span className="text-aqua-500">POOLS</span>
+          <div className="flex items-center gap-3">
+            <img src="/logo.png" alt="Epic Pool Care" className="w-8 h-8 object-contain" />
+            <span className="text-2xl font-display font-bold tracking-tighter text-white">
+              EPIC<span className="text-aqua-500">POOLCARE</span>
+            </span>
           </div>
           <div className="text-slate-500 text-sm">
-            © 2024 Azure Pools Australia. All Rights Reserved.
+            © 2024 Epic Pool Care. ABN 64876429282. All Rights Reserved.
           </div>
           <div className="flex gap-8 text-xs font-bold uppercase tracking-widest text-slate-400">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>

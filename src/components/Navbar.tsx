@@ -28,12 +28,10 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-10 h-10 bg-aqua-500 rounded-full flex items-center justify-center">
-            <div className="w-6 h-6 border-b-2 border-navy-900 rounded-full animate-spin-slow" />
-          </div>
+        <div className="flex items-center gap-3">
+          <img src="/logo.png" alt="Epic Pool Care logo" className="w-10 h-10 object-contain" />
           <span className="text-2xl font-display font-bold tracking-tighter text-white">
-            AZURE<span className="text-aqua-500">POOLS</span>
+            EPIC<span className="text-aqua-500">POOLCARE</span>
           </span>
         </div>
 
@@ -49,11 +47,11 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="tel:1800AZURE"
+            href="tel:0406602222"
             className="flex items-center gap-2 bg-white text-navy-900 px-5 py-2.5 rounded-full font-bold hover:bg-aqua-500 hover:text-navy-900 transition-all transform hover:scale-105"
           >
             <Phone size={16} />
-            1800 AZURE
+            0406 602 222
           </a>
         </div>
 
@@ -61,6 +59,8 @@ export default function Navbar() {
         <button
           className="md:hidden text-white"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMobileMenuOpen}
         >
           {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -80,18 +80,18 @@ export default function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-lg font-medium text-slate-300"
+                  className="text-lg font-medium text-slate-300 hover:text-aqua-500 transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.name}
                 </a>
               ))}
               <a
-                href="tel:1800AZURE"
+                href="tel:0406602222"
                 className="flex items-center justify-center gap-2 bg-aqua-500 text-navy-900 py-4 rounded-xl font-bold"
               >
                 <Phone size={20} />
-                Call Now
+                Call Tim Now
               </a>
             </div>
           </motion.div>

@@ -3,28 +3,46 @@ import { motion } from 'motion/react';
 
 const projects = [
   {
+    name: 'Infinity Edge Restoration',
     suburb: 'Mosman',
+    service: 'Full Renovation',
+    // Infinity edge pool overlooking scenery
     image: 'https://images.unsplash.com/photo-1562778612-e1e0cda9915c?auto=format&fit=crop&q=80&w=800',
   },
   {
+    name: 'Coastal Resort Revival',
     suburb: 'Brighton',
-    image: 'https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&q=80&w=800',
+    service: 'Chemical Rebalance & Polish',
+    // Crystal clear turquoise resort-style pool
+    image: 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=800',
   },
   {
+    name: 'Heritage Pool & Spa',
     suburb: 'Cottesloe',
-    image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=800',
+    service: 'Equipment Upgrade',
+    // Backyard pool with spa
+    image: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&q=80&w=800',
   },
   {
-    suburb: 'Noosa',
-    image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=800',
+    name: 'Backyard Entertainer',
+    suburb: 'Parramatta',
+    service: 'Regular Maintenance',
+    // Beautiful residential backyard pool with deck
+    image: 'https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&q=80&w=800',
   },
   {
+    name: 'Harbourside Plunge Pool',
     suburb: 'Double Bay',
-    image: 'https://images.unsplash.com/photo-1525328437458-0c4d4db7cab4?auto=format&fit=crop&q=80&w=800',
+    service: 'Green Pool Recovery',
+    // Small compact plunge pool in courtyard setting
+    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800',
   },
   {
+    name: 'Beachfront Lap Pool',
     suburb: 'Main Beach',
-    image: 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=800',
+    service: 'Resurfacing & Tiling',
+    // Long rectangular lap pool — outdoor, clean lines
+    image: 'https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&q=80&w=800',
   },
 ];
 
@@ -38,7 +56,7 @@ export default function Portfolio() {
               Our Recent <span className="text-aqua-500">Work</span>
             </h2>
             <p className="text-slate-400 max-w-xl text-lg">
-              Real results from real Australian homes. We treat every pool as a masterpiece.
+              Every pool tells a story. Here are some of ours — real results from real Sydney homes.
             </p>
           </div>
           <div className="hidden md:block h-px flex-1 bg-white/10 mx-12 mb-4" />
@@ -59,17 +77,21 @@ export default function Portfolio() {
             >
               <img
                 src={project.image}
-                alt={`Pool in ${project.suburb}`}
+                alt={`${project.name} — ${project.suburb}`}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 referrerPolicy="no-referrer"
+                loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-transparent opacity-60" />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/20 to-transparent opacity-80" />
               <div className="absolute bottom-0 left-0 w-full p-8">
                 <div className="text-white text-2xl font-display font-bold mb-1">
+                  {project.name}
+                </div>
+                <div className="text-aqua-500 text-xs font-bold uppercase tracking-widest mb-1">
                   {project.suburb}
                 </div>
-                <div className="text-aqua-500 text-xs font-bold uppercase tracking-widest">
-                  Full Service Maintenance
+                <div className="text-slate-300 text-sm">
+                  {project.service}
                 </div>
               </div>
             </motion.div>
